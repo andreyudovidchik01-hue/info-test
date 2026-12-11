@@ -303,7 +303,7 @@
     <!-- ЭТАП 3: МЕМ-ТЕСТ -->
     <div id="meme-quiz-section">
         <h2 class="slide-title"><span class="slide-number">6</span> Мем-тест (для преподавателя)</h2>
-        <p style="margin-bottom: 20px; font-size: 1.1rem; text-align: center; color: #555;">Узнайте, насколько хорошо вы разбираетесь в интернет-мемах. 10 вопросов, 10-балльная шкала.</p>
+        <p style="margin-bottom: 20px; font-size: 1.1rem; text-align: center; color: #555;">Узнайте, насколько хорошо вы разбираетесь в интернет-мемах. Тест адаптирован под 10-балльную шкалу.</p>
         <form id="meme-form">
             <div class="meme-grid" id="meme-grid"></div>
             <button type="button" class="btn-submit" onclick="submitMemeQuiz()">Завершить мем-тест</button>
@@ -313,7 +313,7 @@
 </div>
 
 <script>
-    /* ---------- ДАННЫЕ ДЛЯ МЕМ-ТЕСТА (ЧЕРЕЗ ПРОКСИ) ---------- */
+    /* ---------- ДАННЫЕ ДЛЯ МЕМ-ТЕСТА (ТОЛЬКО РАБОЧИЕ МЕМЫ) ---------- */
     const memeQuestions = [
         { 
             img: "https://images.weserv.nl/?url=i.imgflip.com/30b1gx.jpg", 
@@ -328,51 +328,15 @@
             correct: 1 
         },
         { 
-            img: "https://images.weserv.nl/?url=i.imgflip.com/1cd0my.jpg", 
-            question: "Что это за мем?", 
-            options: ["This is fine", "Chill Guy", "Ждун"], 
-            correct: 0 
-        },
-        { 
-            img: "https://images.weserv.nl/?url=i.imgflip.com/1txhx3.jpg", 
-            question: "Что это за мем?", 
-            options: ["Roll Safe", "Drake Hotline Bling", "Tralalero Tralala"], 
-            correct: 0 
-        },
-        { 
             img: "https://images.weserv.nl/?url=i.imgflip.com/1ur9b0.jpg", 
             question: "Что это за мем?", 
             options: ["Distracted Boyfriend", "Surprised Pikachu", "Doge"], 
             correct: 0 
         },
         { 
-            img: "https://images.weserv.nl/?url=i.imgflip.com/1s3cyx.jpg", 
-            question: "Что это за мем?", 
-            options: ["Waiting Skeleton", "This is fine", "Ждун"], 
-            correct: 0 
-        },
-        { 
-            img: "https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/thumb/2/24/Zhdun_at_VDNKh_%282%29.jpg/800px-Zhdun_at_VDNKh_%282%29.jpg", 
-            question: "Что это за мем?", 
-            options: ["Ждун", "Chill Guy", "Roll Safe"], 
-            correct: 0 
-        },
-        { 
             img: "https://images.weserv.nl/?url=i.imgflip.com/4t0m5.jpg", 
             question: "Что это за мем?", 
             options: ["Doge", "Cheems", "Surprised Pikachu"], 
-            correct: 0 
-        },
-        { 
-            img: "https://images.weserv.nl/?url=i.imgflip.com/4ac2zt.jpg", 
-            question: "Что это за мем?", 
-            options: ["Cheems", "Doge", "This is fine"], 
-            correct: 0 
-        },
-        { 
-            img: "https://images.weserv.nl/?url=i.imgflip.com/2w7gqv.jpg", 
-            question: "Что это за мем?", 
-            options: ["Hide the Pain Harold", "Waiting Skeleton", "Distracted Boyfriend"], 
             correct: 0 
         }
     ];
@@ -383,10 +347,9 @@
         memeQuestions.forEach((q, index) => {
             const card = document.createElement('div');
             card.className = 'meme-card';
-            // Использование onerror на случай, если даже прокси не ответит
             card.innerHTML = `
                 <div class="img-wrapper">
-                    <img src="${q.img}" alt="Мем ${index + 1}" onerror="this.src='https://placehold.co/300x180/e0e0e0/666666?text=Error+Loading'">
+                    <img src="${q.img}" alt="Мем ${index + 1}">
                 </div>
                 <h4>${index + 1}. ${q.question}</h4>
                 <div class="meme-options">
@@ -409,19 +372,24 @@
 
     function submitMemeQuiz() {
         let score = 0;
+        let totalMemeQuestions = memeQuestions.length; // Теперь их 4
+
         memeQuestions.forEach((q, index) => {
             const selected = document.querySelector(`input[name="meme-q${index}"]:checked`);
             if (selected && parseInt(selected.value) === q.correct) score++;
         });
 
-        let finalGrade = score;
-        let resultHTML = `<p>Вы правильно угадали <strong>${score}</strong> из <strong>10</strong> мемов.</p>`;
+        // Пересчет на 10-балльную шкалу (4 вопроса = максимум 10 баллов)
+        let rawScore = (score / totalMemeQuestions) * 10;
+        let finalGrade = Math.round(rawScore);
+
+        let resultHTML = `<p>Вы правильно угадали <strong>${score}</strong> из <strong>${totalMemeQuestions}</strong> мемов.</p>`;
         let badgeColor = finalGrade >= 8 ? '#27ae60' : (finalGrade >= 5 ? '#f39c12' : '#c0392b');
         resultHTML += `<div class="grade-badge" style="background-color: ${badgeColor}">Ваша оценка: ${finalGrade} / 10</div>`;
+        resultHTML += `<p style="font-size: 0.9em; color: #666; margin-top: 15px;">(Расчет: ${score} из ${totalMemeQuestions} возможных, что составляет ${rawScore.toFixed(1)} балла)</p>`;
 
         if (finalGrade === 10) { resultHTML += `<div class="meme-emoji">🏆</div><p class="feedback-correct" style="font-size: 1.2rem;">Идеально! Вы — настоящий мем-гуру.</p>`; }
-        else if (finalGrade >= 8) { resultHTML += `<p class="feedback-correct">Отличный результат! Вы знаете толк в мемах.</p>`; }
-        else if (finalGrade >= 5) { resultHTML += `<p style="color: #f39c12; font-weight: bold;">Неплохо, но есть куда расти.</p>`; }
+        else if (finalGrade >= 7) { resultHTML += `<p class="feedback-correct">Отличный результат! Вы знаете толк в мемах.</p>`; }
         else { resultHTML += `<p class="feedback-wrong">Стоит пересмотреть свои взгляды на интернет-культуру.</p>`; }
 
         document.getElementById('meme-form').style.display = 'none';
