@@ -9,17 +9,13 @@
             --primary-color: #1a252f;
             --secondary-color: #2980b9;
             --accent-color: #e67e22;
-            --bg-color: #eef2f5; /* Немного холодный фон для контраста с белыми карточками */
+            --bg-color: #eef2f5;
             --text-color: #2c3e50;
             --card-bg: #ffffff;
             --border-color: #dcdcdc;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -37,24 +33,10 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
+        header h1 { font-size: 2.5rem; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.2rem; opacity: 0.9; font-weight: 300; }
 
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
 
         /* --- Стили для презентации (Теория) --- */
         .slide-title {
@@ -97,16 +79,8 @@
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
 
-        .presentation-card h3 {
-            color: var(--secondary-color);
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .presentation-card h3 { color: var(--secondary-color); margin-bottom: 15px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
 
-        /* --- Сетки для карточек (как слайды) --- */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -123,66 +97,21 @@
             transition: background 0.3s;
         }
 
-        .grid-item:hover {
-            background: #fff;
-            border-color: var(--secondary-color);
-            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.15);
-        }
+        .grid-item:hover { background: #fff; border-color: var(--secondary-color); box-shadow: 0 4px 10px rgba(41, 128, 185, 0.15); }
 
-        .grid-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            display: block;
-        }
+        .grid-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .grid-item strong { display: block; font-size: 1.1rem; color: var(--primary-color); margin-bottom: 10px; }
+        .grid-item p { font-size: 0.95rem; color: #555; text-align: center; margin: 0; }
 
-        .grid-item strong {
-            display: block;
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
+        .table-responsive { overflow-x: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
 
-        .grid-item p {
-            font-size: 0.95rem;
-            color: #555;
-            text-align: center;
-            margin: 0;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: #fff; }
 
-        /* --- Таблицы и код --- */
-        .table-responsive {
-            overflow-x: auto;
-            margin: 20px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
+        th, td { border: 1px solid var(--border-color); padding: 15px; text-align: left; vertical-align: top; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-            background: #fff;
-        }
+        th { background-color: var(--primary-color); color: white; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
 
-        th, td {
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            text-align: left;
-            vertical-align: top;
-        }
-
-        th {
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
 
         .code-block {
             background: #2d2d2d;
@@ -201,12 +130,14 @@
         .code-attr { color: #50fa7b; }
         .code-string { color: #f1fa8c; }
 
-        /* --- Кнопка старта --- */
+        .highlight { background: linear-gradient(120deg, #f6d365 0%, #fda085 100%); padding: 2px 6px; border-radius: 4px; color: #333; font-weight: bold; }
+
+        /* --- Кнопки --- */
         .btn-start {
             display: block;
             width: 100%;
             max-width: 400px;
-            margin: 60px auto;
+            margin: 30px auto;
             padding: 20px 30px;
             text-align: center;
             background: linear-gradient(135deg, var(--accent-color) 0%, #d35400 100%);
@@ -221,14 +152,32 @@
             box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
         }
 
-        .btn-start:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.6);
+        .btn-start:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(230, 126, 34, 0.6); }
+
+        .btn-meme {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 10px auto 60px;
+            padding: 16px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #8e44ad 0%, #5e3370 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.4);
         }
 
-        /* --- Стили для теста (Без изменений) --- */
+        .btn-meme:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(142, 68, 173, 0.6); }
+
+        /* --- Тест по ПО --- */
         #quiz-section { display: none; }
-        
+
         .timer-box {
             position: sticky;
             top: 15px;
@@ -254,11 +203,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        .question h4 {
-            margin-bottom: 15px;
-            font-size: 1.15rem;
-            color: var(--primary-color);
-        }
+        .question h4 { margin-bottom: 15px; font-size: 1.15rem; color: var(--primary-color); }
 
         .options label {
             display: block;
@@ -271,15 +216,8 @@
             background: #f8fafc;
         }
 
-        .options label:hover {
-            background-color: #e2e8f0;
-            border-color: #cbd5e1;
-        }
-
-        .options input[type="radio"] {
-            margin-right: 15px;
-            transform: scale(1.3);
-        }
+        .options label:hover { background-color: #e2e8f0; border-color: #cbd5e1; }
+        .options input[type="radio"] { margin-right: 15px; transform: scale(1.3); }
 
         .open-question textarea {
             width: 100%;
@@ -294,16 +232,9 @@
             transition: border-color 0.3s;
         }
 
-        .open-question textarea:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 4px rgba(41, 128, 185, 0.15);
-        }
+        .open-question textarea:focus { outline: none; border-color: var(--secondary-color); box-shadow: 0 0 0 4px rgba(41, 128, 185, 0.15); }
 
-        .meme-question {
-            border-left-color: #e74c3c;
-            background: linear-gradient(to right, #ffffff, #fff5e6);
-        }
+        .meme-question { border-left-color: #e74c3c; background: linear-gradient(to right, #ffffff, #fff5e6); }
 
         .btn-submit {
             width: 100%;
@@ -320,13 +251,10 @@
             box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
         }
 
-        .btn-submit:hover {
-            background-color: #219150;
-            transform: translateY(-2px);
-        }
+        .btn-submit:hover { background-color: #219150; transform: translateY(-2px); }
 
         /* --- Результаты --- */
-        #result-box {
+        #result-box, #meme-result-box {
             display: none;
             text-align: center;
             padding: 50px 30px;
@@ -363,26 +291,62 @@
 
         .feedback-correct { color: #27ae60; font-weight: bold; }
         .feedback-wrong { color: #c0392b; font-weight: bold; }
-        
-        .meme-emoji {
-            font-size: 5rem;
-            margin: 10px 0;
-            animation: bounce 1s infinite alternate;
-        }
-        @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-20px); }
+
+        .meme-emoji { font-size: 5rem; margin: 10px 0; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+        /* --- Мем-тест --- */
+        #meme-quiz-section { display: none; }
+
+        .meme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
         }
 
-        /* Утилиты */
-        .highlight {
-            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
-            padding: 2px 6px;
-            border-radius: 4px;
-            color: #333;
-            font-weight: bold;
+        .meme-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            text-align: center;
         }
 
+        .meme-card img {
+            max-width: 100%;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+        }
+
+        .meme-card h4 { font-size: 1rem; margin-bottom: 12px; color: var(--primary-color); }
+
+        .meme-options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .meme-options label:hover { background: #e2e8f0; }
+
+        .meme-options input[type="radio"] { margin-right: 10px; }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .slide-title { font-size: 1.4rem; }
+            .meme-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -397,7 +361,6 @@
     <!-- ЭТАП 1: ПРЕЗЕНТАЦИЯ (ТЕОРИЯ) -->
     <div id="theory-section">
         
-        <!-- Слайд 1 -->
         <h2 class="slide-title"><span class="slide-number">1</span> Что такое компьютер?</h2>
         <div class="presentation-card">
             <p><strong>Компьютер</strong> — это универсальное электронное программно-управляемое устройство, предназначенное для автоматической обработки, хранения и передачи информации.</p>
@@ -427,7 +390,6 @@
             </div>
         </div>
 
-        <!-- Слайд 2 -->
         <h2 class="slide-title"><span class="slide-number">2</span> Типы компьютеров</h2>
         <div class="presentation-card">
             <p>В зависимости от вычислительной мощности и назначения, компьютеры делятся на несколько классов:</p>
@@ -456,7 +418,6 @@
             </div>
         </div>
 
-        <!-- Слайд 3 -->
         <h2 class="slide-title"><span class="slide-number">3</span> Программный принцип работы</h2>
         <div class="presentation-card">
             <p>Основы современной архитектуры заложил математик <strong>Джон фон Нейман</strong> в 1945 году. Главная идея — <span class="highlight">принцип хранимой программы</span>.</p>
@@ -468,7 +429,6 @@
             </div>
         </div>
 
-        <!-- Слайд 4 -->
         <h2 class="slide-title"><span class="slide-number">4</span> Классификация ПО</h2>
         <div class="presentation-card">
             <p>Программное обеспечение (ПО) — это совокупность всех программ, которые могут выполняться на компьютере. Весь «софт» делится на три глобальных класса:</p>
@@ -503,10 +463,12 @@
             </div>
         </div>
 
-        <button class="btn-start" onclick="startQuiz()">Перейти к тестированию 🚀</button>
+        <!-- Кнопки перехода -->
+        <button class="btn-start" onclick="startQuiz()">Перейти к тестированию по ПО 🚀</button>
+        <button class="btn-meme" onclick="startMemeQuiz()">Мем-тест для преподавателя 😎</button>
     </div>
 
-    <!-- ЭТАП 2: ТЕСТ -->
+    <!-- ЭТАП 2: ТЕСТ ПО ПО -->
     <div id="quiz-section">
         <h2 class="slide-title"><span class="slide-number">5</span> Контрольный тест</h2>
         <div class="timer-box" id="timer">15:00</div>
@@ -603,14 +565,12 @@
                 </div>
             </div>
 
-            <!-- Открытый вопрос -->
             <div class="question open-question" style="border-left-color: var(--secondary-color);">
                 <h4>11. Письменное задание (дополните фразу):</h4>
                 <p style="margin-bottom: 10px; color: #555;">«Программное обеспечение, предназначенное для решения конкретных задач пользователя (например, текстовые редакторы, игры, браузеры), называется __________________________».</p>
                 <textarea id="open-answer" placeholder="Введите ваш ответ здесь..."></textarea>
             </div>
 
-            <!-- Мем-вопрос -->
             <div class="question open-question meme-question">
                 <h4>12. Финальный Босс (Пасхалка):</h4>
                 <p style="margin-bottom: 10px; color: #555;">Кто читает этот курс информатики? Напишите ФИО вашего преподавателя, чтобы получить заветный балл:</p>
@@ -626,39 +586,183 @@
             <button class="btn-reset" onclick="location.reload()">Вернуться в начало</button>
         </div>
     </div>
+
+    <!-- ЭТАП 3: МЕМ-ТЕСТ -->
+    <div id="meme-quiz-section">
+        <h2 class="slide-title"><span class="slide-number">6</span> Мем-тест (для преподавателя)</h2>
+        <p style="margin-bottom: 20px; font-size: 1.1rem; text-align: center; color: #555;">Узнайте, насколько хорошо вы разбираетесь в интернет-мемах. 10 вопросов, 10-балльная шкала.</p>
+
+        <form id="meme-form">
+            <div class="meme-grid" id="meme-grid">
+                <!-- Вопросы генерируются через JS -->
+            </div>
+
+            <button type="button" class="btn-submit" onclick="submitMemeQuiz()">Завершить мем-тест</button>
+        </form>
+
+        <div id="meme-result-box">
+            <h2>Результат мем-теста</h2>
+            <div id="meme-result-text"></div>
+            <button class="btn-reset" onclick="location.reload()">Вернуться в начало</button>
+        </div>
+    </div>
 </div>
 
 <script>
-    let timeLeft = 15 * 60; // 15 минут
+    /* ---------- ДАННЫЕ ДЛЯ МЕМ-ТЕСТА ---------- */
+    const memeQuestions = [
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Drake_Hotline_Bling_meme_template.png/800px-Drake_Hotline_Bling_meme_template.png",
+            question: "Что это за мем?",
+            options: ["Drake Hotline Bling", "Distracted Boyfriend", "Roll Safe"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Surprised_Pikachu_meme.png/800px-Surprised_Pikachu_meme.png",
+            question: "Что это за мем?",
+            options: ["This is fine", "Surprised Pikachu", "Waiting Skeleton"],
+            correct: 1
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/This_is_fine_meme.png/800px-This_is_fine_meme.png",
+            question: "Что это за мем?",
+            options: ["This is fine", "Chill Guy", "Ждун"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Roll_Safe_meme.png/800px-Roll_Safe_meme.png",
+            question: "Что это за мем?",
+            options: ["Roll Safe", "Drake Hotline Bling", "Tralalero Tralala"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Distracted_boyfriend_meme.png/800px-Distracted_boyfriend_meme.png",
+            question: "Что это за мем?",
+            options: ["Distracted Boyfriend", "Surprised Pikachu", "Bombardiro Crocodilo"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Waiting_skeleton_meme.png/800px-Waiting_skeleton_meme.png",
+            question: "Что это за мем?",
+            options: ["Waiting Skeleton", "This is fine", "Ждун"],
+            correct: 0
+        },
+        {
+            img: "https://pngimg.com/uploads/zhdun/zhdun_PNG1.png",
+            question: "Что это за мем?",
+            options: ["Ждун", "Chill Guy", "Roll Safe"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Bombardiro_Crocodillo.jpg/500px-Bombardiro_Crocodillo.jpg",
+            question: "Что это за мем?",
+            options: ["Bombardiro Crocodilo", "Tralalero Tralala", "Surprised Pikachu"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tralalero_Tralala.webp/576px-Tralalero_Tralala.webp",
+            question: "Что это за мем?",
+            options: ["Tralalero Tralala", "Bombardiro Crocodilo", "This is fine"],
+            correct: 0
+        },
+        {
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Chill_Guy.jpg/360px-Chill_Guy.jpg",
+            question: "Что это за мем?",
+            options: ["Chill Guy", "Waiting Skeleton", "Distracted Boyfriend"],
+            correct: 0
+        }
+    ];
+
+    /* ---------- ГЕНЕРАЦИЯ МЕМ-ТЕСТА ---------- */
+    function renderMemeQuiz() {
+        const grid = document.getElementById('meme-grid');
+        grid.innerHTML = '';
+        memeQuestions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'meme-card';
+            card.innerHTML = `
+                <img src="${q.img}" alt="Мем ${index + 1}" loading="lazy">
+                <h4>${index + 1}. ${q.question}</h4>
+                <div class="meme-options">
+                    ${q.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="meme-q${index}" value="${i}">
+                            ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    /* ---------- ПЕРЕХОД К МЕМ-ТЕСТУ ---------- */
+    function startMemeQuiz() {
+        document.getElementById('theory-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('meme-quiz-section').style.display = 'block';
+        window.scrollTo(0, 0);
+        renderMemeQuiz();
+    }
+
+    /* ---------- ПРОВЕРКА МЕМ-ТЕСТА ---------- */
+    function submitMemeQuiz() {
+        let score = 0;
+        memeQuestions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="meme-q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === q.correct) {
+                score++;
+            }
+        });
+
+        // 10-балльная шкала: (правильные / 10) * 10
+        let finalGrade = score; // 1 правильный = 1 балл (макс 10)
+
+        let resultHTML = `<p>Вы правильно угадали <strong>${score}</strong> из <strong>10</strong> мемов.</p>`;
+        
+        let badgeColor = finalGrade >= 8 ? '#27ae60' : (finalGrade >= 5 ? '#f39c12' : '#c0392b');
+        resultHTML += `<div class="grade-badge" style="background-color: ${badgeColor}">
+                            Ваша оценка: ${finalGrade} / 10
+                        </div>`;
+
+        if (finalGrade === 10) {
+            resultHTML += `<div class="meme-emoji">🏆</div>`;
+            resultHTML += `<p class="feedback-correct" style="font-size: 1.2rem;">Идеально! Вы — настоящий мем-гуру.</p>`;
+        } else if (finalGrade >= 8) {
+            resultHTML += `<p class="feedback-correct">Отличный результат! Вы знаете толк в мемах.</p>`;
+        } else if (finalGrade >= 5) {
+            resultHTML += `<p style="color: #f39c12; font-weight: bold;">Неплохо, но есть куда расти.</p>`;
+        } else {
+            resultHTML += `<p class="feedback-wrong">Стоит пересмотреть свои взгляды на интернет-культуру.</p>`;
+        }
+
+        document.getElementById('meme-form').style.display = 'none';
+        let resultBox = document.getElementById('meme-result-box');
+        resultBox.style.display = 'block';
+        document.getElementById('meme-result-text').innerHTML = resultHTML;
+    }
+
+    /* ---------- ТЕСТ ПО ПО (БЕЗ ИЗМЕНЕНИЙ) ---------- */
+    let timeLeft = 15 * 60;
     let timerId;
 
     const correctAnswers = {
-        q1: 'a', 
-        q2: 'b', 
-        q3: 'b', 
-        q4: 'b', 
-        q5: 'a', 
-        q6: 'b', 
-        q7: 'b', 
-        q8: 'c', 
-        q9: 'b', 
-        q10: 'b' 
+        q1: 'a', q2: 'b', q3: 'b', q4: 'b', q5: 'a',
+        q6: 'b', q7: 'b', q8: 'c', q9: 'b', q10: 'b'
     };
 
     function startQuiz() {
         document.getElementById('theory-section').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
+        document.getElementById('meme-quiz-section').style.display = 'none';
         window.scrollTo(0, 0);
 
         timerId = setInterval(function() {
             let minutes = Math.floor(timeLeft / 60);
             let seconds = timeLeft % 60;
-            
             minutes = minutes < 10 ? "0" + minutes : minutes;
             seconds = seconds < 10 ? "0" + seconds : seconds;
-
             document.getElementById('timer').textContent = minutes + ":" + seconds;
-
             if (timeLeft <= 0) {
                 clearInterval(timerId);
                 alert("Время вышло! Тест будет отправлен автоматически.");
@@ -670,12 +774,10 @@
 
     function submitQuiz() {
         clearInterval(timerId);
-        
         let score = 0;
-        let totalPossible = 12; 
+        let totalPossible = 12;
         let detailsHTML = "";
 
-        // 1. Закрытые вопросы
         for (let i = 1; i <= 10; i++) {
             let questionName = 'q' + i;
             let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
@@ -684,52 +786,40 @@
             }
         }
 
-        // 2. Открытый вопрос (прикладное)
         let openAnswer = document.getElementById('open-answer').value.toLowerCase().trim();
         let openCorrect = openAnswer.includes("прикладное");
         if (openCorrect) score++;
 
-        // 3. Мем-вопрос (ФИО)
         let teacherRaw = document.getElementById('teacher-answer').value.toLowerCase().replace(/\s+/g, ' ').trim();
         let teacherCorrect = teacherRaw.includes("новик") && teacherRaw.includes("георгий") && teacherRaw.includes("игоревич");
         if (teacherCorrect) score++;
 
-        // Расчет оценки (10-балльная)
         let rawScore = (score / totalPossible) * 10;
         let finalGrade = Math.round(rawScore);
         if (finalGrade > 10) finalGrade = 10;
 
-        // Формирование отчета
         detailsHTML = `<p>Вы ответили правильно на <strong>${score}</strong> из <strong>${totalPossible}</strong> заданий.</p>`;
         
-        if (openCorrect) {
-            detailsHTML += `<p class="feedback-correct">✓ Письменное задание выполнено верно.</p>`;
-        } else {
-            detailsHTML += `<p class="feedback-wrong">✗ Письменное задание: ожидался ответ «Прикладное» (или «Прикладное ПО»).</p>`;
-        }
+        if (openCorrect) detailsHTML += `<p class="feedback-correct">✓ Письменное задание выполнено верно.</p>`;
+        else detailsHTML += `<p class="feedback-wrong">✗ Письменное задание: ожидался ответ «Прикладное».</p>`;
 
         if (teacherCorrect) {
             detailsHTML += `<div class="meme-emoji">🤯</div>`;
-            detailsHTML += `<p class="feedback-correct" style="font-size: 1.2rem; margin-bottom: 15px;">Учитель вами гордится! (Новик Георгий Игоревич одобряет этот ответ)</p>`;
+            detailsHTML += `<p class="feedback-correct" style="font-size: 1.2rem;">Учитель вами гордится! (Новик Георгий Игоревич одобряет этот ответ)</p>`;
         } else {
-            detailsHTML += `<p class="feedback-wrong">✗ Финальный босс повержен не был. Вы не вспомнили имя преподавателя (Новик Георгий Игоревич).</p>`;
+            detailsHTML += `<p class="feedback-wrong">✗ Финальный босс повержен не был. Вы не вспомнили имя преподавателя.</p>`;
         }
 
         let badgeColor = finalGrade >= 8 ? '#27ae60' : (finalGrade >= 5 ? '#f39c12' : '#c0392b');
         detailsHTML += `<div class="grade-badge" style="background-color: ${badgeColor}">
                             Ваша оценка: ${finalGrade} / 10
                         </div>`;
-        
-        detailsHTML += `<p style="font-size: 0.9em; color: #666; margin-top: 15px;">
-                            (Расчет: ${score} правильных ответов из ${totalPossible} возможных, что составляет ${rawScore.toFixed(1)} балла по 10-балльной шкале)
-                        </p>`;
+        detailsHTML += `<p style="font-size: 0.9em; color: #666; margin-top: 15px;">(Расчет: ${score} из ${totalPossible} возможных, что составляет ${rawScore.toFixed(1)} балла по 10-балльной шкале)</p>`;
 
-        // Отображение
         document.getElementById('quiz-form').style.display = 'none';
         document.getElementById('timer').style.display = 'none';
         let resultBox = document.getElementById('result-box');
         resultBox.style.display = 'block';
-        
         document.getElementById('result-text').innerHTML = detailsHTML;
     }
 </script>
