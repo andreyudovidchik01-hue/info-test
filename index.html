@@ -313,64 +313,64 @@
 </div>
 
 <script>
-    /* ---------- ДАННЫЕ ДЛЯ МЕМ-ТЕСТА (ССЫЛКИ С MEMEPEDIA.RU) ---------- */
+    /* ---------- ДАННЫЕ ДЛЯ МЕМ-ТЕСТА (ЧЕРЕЗ ПРОКСИ) ---------- */
     const memeQuestions = [
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2017/12/drake-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/30b1gx.jpg", 
             question: "Что это за мем?", 
             options: ["Drake Hotline Bling", "Distracted Boyfriend", "Roll Safe"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/pikachu-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/2kbn1e.jpg", 
             question: "Что это за мем?", 
             options: ["This is fine", "Surprised Pikachu", "Waiting Skeleton"], 
             correct: 1 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/this-is-fine-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/1cd0my.jpg", 
             question: "Что это за мем?", 
             options: ["This is fine", "Chill Guy", "Ждун"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/roll-safe-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/1txhx3.jpg", 
             question: "Что это за мем?", 
             options: ["Roll Safe", "Drake Hotline Bling", "Tralalero Tralala"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/distracted-boyfriend-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/1ur9b0.jpg", 
             question: "Что это за мем?", 
             options: ["Distracted Boyfriend", "Surprised Pikachu", "Doge"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/waiting-skeleton-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/1s3cyx.jpg", 
             question: "Что это за мем?", 
             options: ["Waiting Skeleton", "This is fine", "Ждун"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2017/07/zhdun-meme.jpg", 
+            img: "https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/commons/thumb/2/24/Zhdun_at_VDNKh_%282%29.jpg/800px-Zhdun_at_VDNKh_%282%29.jpg", 
             question: "Что это за мем?", 
             options: ["Ждун", "Chill Guy", "Roll Safe"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2020/05/doge-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/4t0m5.jpg", 
             question: "Что это за мем?", 
             options: ["Doge", "Cheems", "Surprised Pikachu"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2020/05/cheems-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/4ac2zt.jpg", 
             question: "Что это за мем?", 
             options: ["Cheems", "Doge", "This is fine"], 
             correct: 0 
         },
         { 
-            img: "https://memepedia.ru/wp-content/uploads/2018/11/hide-the-pain-harold-meme.jpg", 
+            img: "https://images.weserv.nl/?url=i.imgflip.com/2w7gqv.jpg", 
             question: "Что это за мем?", 
             options: ["Hide the Pain Harold", "Waiting Skeleton", "Distracted Boyfriend"], 
             correct: 0 
@@ -383,10 +383,10 @@
         memeQuestions.forEach((q, index) => {
             const card = document.createElement('div');
             card.className = 'meme-card';
-            // onerror="..." — это защита. Если картинка не загрузится, она заменится на серую заглушку.
+            // Использование onerror на случай, если даже прокси не ответит
             card.innerHTML = `
                 <div class="img-wrapper">
-                    <img src="${q.img}" alt="Мем ${index + 1}" onerror="this.src='https://placehold.co/300x180/e0e0e0/666666?text=Image+Not+Found'">
+                    <img src="${q.img}" alt="Мем ${index + 1}" onerror="this.src='https://placehold.co/300x180/e0e0e0/666666?text=Error+Loading'">
                 </div>
                 <h4>${index + 1}. ${q.question}</h4>
                 <div class="meme-options">
