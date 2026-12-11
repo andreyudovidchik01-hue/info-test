@@ -133,15 +133,6 @@
             border-radius: 8px;
         }
 
-        .image-container img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #ddd;
-            background: #fff;
-            border-radius: 4px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
         .image-caption {
             font-size: 0.9rem;
             color: #7f8c8d;
@@ -271,7 +262,7 @@
             font-family: inherit;
             font-size: 1rem;
             resize: vertical;
-            min-height: 100px;
+            min-height: 80px;
             margin-top: 10px;
         }
 
@@ -279,6 +270,12 @@
             outline: none;
             border-color: var(--secondary-color);
             box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.2);
+        }
+
+        /* Мем-вопрос */
+        .meme-question {
+            border-left-color: #e74c3c;
+            background: linear-gradient(to right, #fff, #ffeaa7);
         }
 
         .btn-submit {
@@ -356,6 +353,17 @@
             font-weight: bold;
         }
 
+        .meme-emoji {
+            font-size: 4rem;
+            margin: 10px 0;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+
     </style>
 </head>
 <body>
@@ -400,15 +408,14 @@
             <ol>
                 <li><strong>Двоичное кодирование</strong> — вся информация (команды и данные) представляется в двоичной системе.</li>
                 <li><strong>Программное управление</strong> — программа состоит из последовательности команд, которые выполняются автоматически.</li>
-                <li><strong>Однородность памяти</strong> — команды и данные хранятся в одной и той же памяти, что позволяет использовать одни и те же операции для их обработки.</li>
+                <li><strong>Однородность памяти</strong> — команды и данные хранятся в одной и той же памяти.</li>
                 <li><strong>Адресность</strong> — каждая ячейка памяти имеет свой уникальный адрес.</li>
             </ol>
-            <p>В основе работы компьютера лежит принцип <strong>хранимой программы</strong>: программа записывается в память, и процессор последовательно считывает и исполняет её команды.</p>
         </div>
 
         <h2 class="section-title">2. Классификация программного обеспечения</h2>
         <div class="card">
-            <p>Все программное обеспечение (ПО) принято делить на три больших класса в зависимости от назначения и функций. Эта классификация не является единственно возможной, но она наиболее широко используется.</p>
+            <p>Все программное обеспечение (ПО) принято делить на три больших класса в зависимости от назначения и функций.</p>
 
             <div class="table-responsive">
                 <table>
@@ -422,36 +429,33 @@
                     <tbody>
                         <tr>
                             <td><strong>Системное ПО (СПО)</strong></td>
-                            <td>Управление работой компьютера и его ресурсами, обеспечение взаимодействия с пользователем и выполнение прикладных программ. Является неотъемлемой частью компьютера.</td>
+                            <td>Управление работой компьютера и его ресурсами. Является неотъемлемой частью компьютера.</td>
                             <td>
                                 <ul style="margin:0; padding-left: 20px;">
-                                    <li><strong>Операционные системы:</strong> Windows, macOS, Linux, Android, iOS.</li>
-                                    <li><strong>Драйверы:</strong> программы для управления устройствами (принтер, видеокарта).</li>
+                                    <li><strong>Операционные системы:</strong> Windows, macOS, Linux, Android.</li>
+                                    <li><strong>Драйверы:</strong> программы для управления устройствами.</li>
                                     <li><strong>Утилиты:</strong> антивирусы, архиваторы, программы диагностики.</li>
-                                    <li><strong>Файловые менеджеры:</strong> Проводник, Total Commander.</li>
                                 </ul>
                             </td>
                         </tr>
                         <tr>
                             <td><strong>Прикладное ПО (ППО)</strong></td>
-                            <td>Предназначено для решения конкретных задач пользователя. Именно с этим классом ПО мы работаем повседневно.</td>
+                            <td>Предназначено для решения конкретных задач пользователя. С этим классом ПО мы работаем повседневно.</td>
                             <td>
                                 <ul style="margin:0; padding-left: 20px;">
-                                    <li><strong>Общего назначения:</strong> текстовые редакторы (MS Word, Блокнот), табличные процессоры (MS Excel), браузеры (Chrome, Firefox), медиаплееры.</li>
-                                    <li><strong>Специализированные:</strong> САПР (AutoCAD, КОМПАС), бухгалтерские программы (1С), графические редакторы (Photoshop, GIMP).</li>
-                                    <li><strong>Развлекательные:</strong> игры, мультимедийные приложения.</li>
+                                    <li><strong>Общего назначения:</strong> текстовые редакторы, табличные процессоры, браузеры, медиаплееры.</li>
+                                    <li><strong>Специализированные:</strong> САПР (AutoCAD), бухгалтерские программы (1С), графические редакторы (Photoshop).</li>
                                 </ul>
                             </td>
                         </tr>
                         <tr>
                             <td><strong>Инструментальное ПО (ИПО)</strong></td>
-                            <td>Средства, предназначенные для создания, отладки и тестирования других программ. Используется разработчиками.</td>
+                            <td>Средства для создания, отладки и тестирования других программ. Используется разработчиками.</td>
                             <td>
                                 <ul style="margin:0; padding-left: 20px;">
-                                    <li><strong>Среды разработки (IDE):</strong> Visual Studio, IntelliJ IDEA, Eclipse.</li>
-                                    <li><strong>Компиляторы и интерпретаторы:</strong> трансляторы языков программирования (Python, C++, Java).</li>
-                                    <li><strong>Отладчики:</strong> программы для поиска ошибок в коде.</li>
-                                    <li><strong>Системы управления версиями:</strong> Git, Subversion.</li>
+                                    <li><strong>Среды разработки (IDE):</strong> Visual Studio, IntelliJ IDEA.</li>
+                                    <li><strong>Компиляторы и интерпретаторы:</strong> трансляторы языков (Python, C++).</li>
+                                    <li><strong>Отладчики:</strong> программы для поиска ошибок.</li>
                                 </ul>
                             </td>
                         </tr>
@@ -476,16 +480,6 @@
                 </div>
                 <div class="image-caption">Рис. 2. Иерархическая схема классификации программного обеспечения</div>
             </div>
-        </div>
-
-        <div class="card">
-            <h3>Кратко о функциях каждого класса</h3>
-            <ul>
-                <li><strong>Системное ПО</strong> — это «фундамент» компьютера. Оно загружается первым и управляет всей аппаратурой. Без операционной системы (части СПО) компьютер не сможет запустить ни одну прикладную программу.</li>
-                <li><strong>Прикладное ПО</strong> — это «инструменты» пользователя. Они решают конкретные задачи: помогают писать документы, считать, рисовать, общаться в интернете.</li>
-                <li><strong>Инструментальное ПО</strong> — это «инструменты для создания инструментов». Оно позволяет программистам писать код для новых программ любого типа.</li>
-            </ul>
-            <p>В заключение стоит отметить, что границы между классами ПО достаточно условны. Например, современный браузер — это прикладная программа, но в него могут быть встроены средства разработки (инструментальное ПО). Однако данная классификация помогает понять структуру и назначение программного мира.</p>
         </div>
 
         <button class="btn-start" onclick="startQuiz()">Перейти к тестированию</button>
@@ -589,10 +583,17 @@
             </div>
 
             <!-- Открытый вопрос -->
-            <div class="question open-question" style="border-left-color: var(--accent-color);">
+            <div class="question open-question" style="border-left-color: var(--secondary-color);">
                 <h4>11. Письменное задание (дополните фразу):</h4>
                 <p style="margin-bottom: 10px; color: #555;">«Программное обеспечение, предназначенное для решения конкретных задач пользователя (например, текстовые редакторы, игры, браузеры), называется __________________________».</p>
                 <textarea id="open-answer" placeholder="Введите ваш ответ здесь..."></textarea>
+            </div>
+
+            <!-- Мем-вопрос -->
+            <div class="question open-question meme-question">
+                <h4>12. Финальный Босс (Пасхалка):</h4>
+                <p style="margin-bottom: 10px; color: #555;">Кто читает этот курс информатики? Напишите ФИО вашего преподавателя, чтобы получить заветный балл:</p>
+                <textarea id="teacher-answer" placeholder="Имя Отчество Фамилия..."></textarea>
             </div>
 
             <button type="button" class="btn-submit" onclick="submitQuiz()">Завершить тест и узнать результат</button>
@@ -610,18 +611,18 @@
     let timeLeft = 15 * 60; // 15 минут в секундах
     let timerId;
 
-    // Правильные ответы
+    // Правильные ответы на тестовую часть
     const correctAnswers = {
-        q1: 'a', // Что такое ПО
-        q2: 'b', // Класс ПО - фундамент
-        q3: 'b', // Программа системного ПО
-        q4: 'b', // Инструментальное ПО
-        q5: 'a', // Прикладное ПО (Excel)
-        q6: 'b', // Фон Нейман
-        q7: 'b', // Драйвер
-        q8: 'c', // Компиляторы (ИПО)
-        q9: 'b', // Хранимая программа
-        q10: 'b' // Утилита (Антивирус)
+        q1: 'a', 
+        q2: 'b', 
+        q3: 'b', 
+        q4: 'b', 
+        q5: 'a', 
+        q6: 'b', 
+        q7: 'b', 
+        q8: 'c', 
+        q9: 'b', 
+        q10: 'b' 
     };
 
     function startQuiz() {
@@ -651,53 +652,61 @@
         clearInterval(timerId);
         
         let score = 0;
-        let totalQuestions = Object.keys(correctAnswers).length;
+        // Общее количество вопросов теперь: 10 тестов + 1 открытый + 1 мем = 12
+        let totalPossible = 12; 
         let detailsHTML = "";
 
-        // Проверка закрытых вопросов
-        for (let i = 1; i <= totalQuestions; i++) {
+        // 1. Проверка закрытых вопросов
+        for (let i = 1; i <= 10; i++) {
             let questionName = 'q' + i;
             let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
             
-            if (selectedOption) {
-                if (selectedOption.value === correctAnswers[questionName]) {
-                    score++;
-                }
+            if (selectedOption && selectedOption.value === correctAnswers[questionName]) {
+                score++;
             }
         }
 
-        // Проверка открытого вопроса (простое сравнение по ключевым словам)
+        // 2. Проверка открытого вопроса (прикладное ПО)
         let openAnswer = document.getElementById('open-answer').value.toLowerCase().trim();
-        let openCorrect = false;
-        // Допустимые варианты ответа: "прикладное", "прикладное по", "прикладное программное обеспечение"
-        if (openAnswer.includes("прикладное")) {
-            openCorrect = true;
-            score++;
-        }
+        let openCorrect = openAnswer.includes("прикладное");
+        if (openCorrect) score++;
 
-        // Расчет 10-балльной оценки (макс. 11 баллов -> шкала 10 баллов)
-        // Формула: (набрано / 11) * 10
-        let rawScore = (score / (totalQuestions + 1)) * 10;
-        // Округляем до ближайшего целого для удобства
+        // 3. Проверка мем-вопроса (ФИО преподавателя)
+        // Нормализуем строку: убираем лишние пробелы и приводим к нижнему регистру
+        let teacherRaw = document.getElementById('teacher-answer').value.toLowerCase().replace(/\s+/g, ' ').trim();
+        // Проверяем наличие ключевых слов в любом порядке
+        let teacherCorrect = teacherRaw.includes("новик") && teacherRaw.includes("георгий") && teacherRaw.includes("игоревич");
+        if (teacherCorrect) score++;
+
+        // Расчет 10-балльной оценки (12 вопросов)
+        let rawScore = (score / totalPossible) * 10;
         let finalGrade = Math.round(rawScore);
-        // Ограничиваем максимум 10
         if (finalGrade > 10) finalGrade = 10;
 
         // Формирование обратной связи
-        detailsHTML = `<p>Вы ответили правильно на <strong>${score}</strong> из <strong>${totalQuestions + 1}</strong> заданий.</p>`;
+        detailsHTML = `<p>Вы ответили правильно на <strong>${score}</strong> из <strong>${totalPossible}</strong> заданий.</p>`;
         
         if (openCorrect) {
-            detailsHTML += `<p class="feedback-correct">✓ Письменное задание выполнено верно!</p>`;
+            detailsHTML += `<p class="feedback-correct">✓ Письменное задание выполнено верно.</p>`;
         } else {
             detailsHTML += `<p class="feedback-wrong">✗ Письменное задание: ожидался ответ «Прикладное» (или «Прикладное ПО»).</p>`;
         }
 
-        detailsHTML += `<div class="grade-badge" style="background-color: ${finalGrade >= 8 ? '#27ae60' : (finalGrade >= 5 ? '#f39c12' : '#c0392b')}">
+        if (teacherCorrect) {
+            detailsHTML += `<div class="meme-emoji">🤯</div>`;
+            detailsHTML += `<p class="feedback-correct" style="font-size: 1.2rem; margin-bottom: 15px;">Учитель вами гордится! (Новик Георгий Игоревич одобряет этот ответ)</p>`;
+        } else {
+            detailsHTML += `<p class="feedback-wrong">✗ Финальный босс повержен не был. Вы не вспомнили имя преподавателя (Новик Георгий Игоревич).</p>`;
+        }
+
+        // Добавляем бейдж с оценкой
+        let badgeColor = finalGrade >= 8 ? '#27ae60' : (finalGrade >= 5 ? '#f39c12' : '#c0392b');
+        detailsHTML += `<div class="grade-badge" style="background-color: ${badgeColor}">
                             Ваша оценка: ${finalGrade} / 10
                         </div>`;
         
         detailsHTML += `<p style="font-size: 0.9em; color: #666; margin-top: 15px;">
-                            (Расчет: ${score} правильных ответов из ${totalQuestions + 1} возможных, что составляет ${rawScore.toFixed(1)} балла по 10-балльной шкале)
+                            (Расчет: ${score} правильных ответов из ${totalPossible} возможных, что составляет ${rawScore.toFixed(1)} балла по 10-балльной шкале)
                         </p>`;
 
         // Показ результатов
